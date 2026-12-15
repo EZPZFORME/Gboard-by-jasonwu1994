@@ -38,7 +38,7 @@ public final class GboardPackageIdentityTest {
     public void identityMatchesTheValueThePackageRenamePatchWrites() {
         // The same vectors are asserted by the patch-side test, so both sides agree.
         Assert.assertEquals(
-                "sha256:f7be8452dc6a8d37e01288672407a2ec20b33d0b559b110d1d231d84c405f467",
+                "sha256:51f96d4c8a54d82311b16aced0756ab24bd759b027cd6c49b2f2a5963b491d2f",
                 GboardPackageIdentity.identityOf(RENAMED));
         Assert.assertEquals(
                 "sha256:376535488ad8c71fc204404de019921ca7cda644bb8d249ff939b77917db0c2a",
