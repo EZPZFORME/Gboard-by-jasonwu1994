@@ -339,13 +339,13 @@ internal fun applyGboardPackageRename(
         .elements()
         .flatMap { element -> element.attributes.asSequence().map { attribute -> element to attribute } }
         .toList()
-    val doublePrefixedValue = allManifestAttributes.firstOrNull { (_, attribute) ->
-        attribute.nodeValue.contains(DOUBLE_PREFIX) ||
+    val doubleSuffixedValue = allManifestAttributes.firstOrNull { (_, attribute) ->
+        attribute.nodeValue.contains(DOUBLE_SUFFIX) ||
             attribute.nodeValue.contains("$targetPackage.$targetPackage")
     }
-    check(doublePrefixedValue == null) {
-        val (element, attribute) = checkNotNull(doublePrefixedValue)
-        "Double-prefixed package value at ${element.localElementName()} " +
+    check(doubleSuffixedValue == null) {
+        val (element, attribute) = checkNotNull(doubleSuffixedValue)
+        "Double-suffixed package value at ${element.localElementName()} " +
             "${attribute.nodeName}: ${attribute.nodeValue}"
     }
 
@@ -656,7 +656,7 @@ private data class SettingsIdentity(
     val targetPackages: List<Attr>,
 )
 
-private const val DOUBLE_PREFIX =
-    "dev.jason.dev.jason.com.google.android.inputmethod.latin"
+private const val DOUBLE_SUFFIX =
+    "com.google.android.inputmethod.latin.oomblues.oomblues"
 
 private const val REQUIRED_SPLITS_METADATA = "com.android.vending.splits.required"

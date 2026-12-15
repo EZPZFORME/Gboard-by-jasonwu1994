@@ -120,12 +120,12 @@ class GboardPackageRenameTransformTest {
         )
         val beforeLocales = locales.map(::serialize)
 
-        applyGboardApplicationDisplayName(manifest, "GboardWu", resources, locales)
+        applyGboardApplicationDisplayName(manifest, "Gboard+", resources, locales)
 
         val entry = elements(resources, "string").single {
             it.getAttribute("name") == "gboard_patches_app_display_name"
         }
-        assertEquals("\"GboardWu\"", entry.textContent)
+        assertEquals("\"Gboard+\"", entry.textContent)
         assertEquals("false", entry.getAttribute("translatable"))
         assertEquals("false", entry.getAttribute("formatted"))
         assertEquals("Original name", elements(resources, "string").single {
@@ -140,10 +140,10 @@ class GboardPackageRenameTransformTest {
     fun `display name resource is idempotent and can update its owned value`() {
         val manifest = loadManifest()
         val resources = displayNameResources()
-        applyGboardApplicationDisplayName(manifest, "GboardWu", resources)
+        applyGboardApplicationDisplayName(manifest, "Gboard+", resources)
         val once = listOf(serialize(manifest), serialize(resources))
 
-        applyGboardApplicationDisplayName(manifest, "GboardWu", resources)
+        applyGboardApplicationDisplayName(manifest, "Gboard+", resources)
         assertEquals(once, listOf(serialize(manifest), serialize(resources)))
         applyGboardApplicationDisplayName(manifest, "鍵盤 🚀", resources)
 
@@ -184,7 +184,7 @@ class GboardPackageRenameTransformTest {
     fun `duplicate display-name definitions are rejected before either DOM changes`() {
         val manifest = loadManifest()
         val resources = displayNameResources()
-        applyGboardApplicationDisplayName(manifest, "GboardWu", resources)
+        applyGboardApplicationDisplayName(manifest, "Gboard+", resources)
         val entry = elements(resources, "string").single {
             it.getAttribute("name") == "gboard_patches_app_display_name"
         }
@@ -213,7 +213,7 @@ class GboardPackageRenameTransformTest {
         listOf("formatted", "translatable").forEach { attribute ->
             val manifest = loadManifest()
             val resources = displayNameResources()
-            applyGboardApplicationDisplayName(manifest, "GboardWu", resources)
+            applyGboardApplicationDisplayName(manifest, "Gboard+", resources)
             elements(resources, "string").single {
                 it.getAttribute("name") == "gboard_patches_app_display_name"
             }.setAttribute(attribute, "true")
@@ -235,7 +235,7 @@ class GboardPackageRenameTransformTest {
         """.trimIndent(), true)
         val beforePublic = serialize(publicIds)
 
-        applyGboardApplicationDisplayName(manifest, "GboardWu", resources, listOf(publicIds))
+        applyGboardApplicationDisplayName(manifest, "Gboard+", resources, listOf(publicIds))
 
         assertEquals(beforePublic, serialize(publicIds))
         assertEquals(1, elements(resources, "string").count {
@@ -255,7 +255,7 @@ class GboardPackageRenameTransformTest {
         val documents = listOf(manifest, resources) + others
         val before = documents.map(::serialize)
         assertFails<IllegalStateException> {
-            applyGboardApplicationDisplayName(manifest, "GboardWu", resources, others)
+            applyGboardApplicationDisplayName(manifest, "Gboard+", resources, others)
         }
         assertEquals(before, documents.map(::serialize))
     }
@@ -275,8 +275,8 @@ class GboardPackageRenameTransformTest {
         var originalIds = emptyMap<Pair<String, String>, Int>()
         PublicXmlManager(publicFile).use { publicIds ->
             originalIds = publicIds.getDefinedIds().toMap()
-            applyGboardApplicationDisplayName(manifest, "GboardWu", resources, emptyList(), publicIds)
-            applyGboardApplicationDisplayName(manifest, "GboardWu", resources, emptyList(), publicIds)
+            applyGboardApplicationDisplayName(manifest, "Gboard+", resources, emptyList(), publicIds)
+            applyGboardApplicationDisplayName(manifest, "Gboard+", resources, emptyList(), publicIds)
         }
 
         PublicXmlManager(publicFile).use { persisted ->
@@ -329,7 +329,7 @@ class GboardPackageRenameTransformTest {
             assertEquals(0, mappingAttributes(manifest, mapping, mapping.originalValue).size)
             assertEquals(1, mappingAttributes(manifest, mapping, mapping.renamedValue).size)
         }
-        assertFalse(serialize(manifest).contains(DOUBLE_PREFIX))
+        assertFalse(serialize(manifest).contains(DOUBLE_SUFFIX))
         assertEquals(originalComponents, componentNames(manifest))
         assertEquals("com.android.inputmethod.latin", originalPackageName(manifest))
     }
@@ -558,7 +558,7 @@ class GboardPackageRenameTransformTest {
 
         assertEquals(GboardPackageRenameResult.ALREADY_RENAMED, result)
         assertEquals(before, listOf(manifest, *settings.toTypedArray()).map(::serialize))
-        assertFalse(before.any { xml -> xml.contains(DOUBLE_PREFIX) })
+        assertFalse(before.any { xml -> xml.contains(DOUBLE_SUFFIX) })
     }
 
     @Test
@@ -614,7 +614,7 @@ class GboardPackageRenameTransformTest {
         }
         mappingAttributes(manifest, mapping, mapping.originalValue)
             .single()
-            .value = "$DOUBLE_PREFIX.tracing"
+            .value = "$DOUBLE_SUFFIX.tracing"
         val before = serialize(manifest)
 
         assertFails<IllegalStateException> {
@@ -817,7 +817,7 @@ class GboardPackageRenameTransformTest {
         settings: List<Document>,
     ) {
         assertEquals(FINAL_PACKAGE, manifest.documentElement.getAttribute("package"))
-        assertFalse(serialize(manifest).contains(DOUBLE_PREFIX))
+        assertFalse(serialize(manifest).contains(DOUBLE_SUFFIX))
 
         val settingsProviders = elements(manifest, "provider").filter { provider ->
             androidAttribute(provider, "name") == SETTINGS_PROVIDER_CLASS
@@ -836,7 +836,7 @@ class GboardPackageRenameTransformTest {
             assertEquals(FINAL_PACKAGE, androidAttribute(matchingIntents.single(), "targetPackage"))
             val xml = serialize(document)
             assertFalse(xml.contains("targetPackage=\"$SOURCE_PACKAGE\""))
-            assertFalse(xml.contains(DOUBLE_PREFIX))
+            assertFalse(xml.contains(DOUBLE_SUFFIX))
         }
 
         val components = componentNames(manifest)
@@ -975,8 +975,8 @@ class GboardPackageRenameTransformTest {
 
     private companion object {
         const val SOURCE_PACKAGE = "com.google.android.inputmethod.latin"
-        const val FINAL_PACKAGE = "dev.jason.com.google.android.inputmethod.latin"
-        const val DOUBLE_PREFIX = "dev.jason.dev.jason.com.google.android.inputmethod.latin"
+        const val FINAL_PACKAGE = "com.google.android.inputmethod.latin.oomblues"
+        const val DOUBLE_SUFFIX = "com.google.android.inputmethod.latin.oomblues.oomblues"
         const val SETTINGS_ACTIVITY_CLASS =
             "dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity"
         const val SETTINGS_PROVIDER_CLASS =

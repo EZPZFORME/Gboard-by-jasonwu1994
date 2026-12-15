@@ -53,7 +53,7 @@ class GboardPackageRenamePatchContractTest {
         )
         assertEquals("com.google.android.inputmethod.latin", GBOARD_PACKAGE_NAME)
         assertEquals(
-            "dev.jason.com.google.android.inputmethod.latin",
+            "com.google.android.inputmethod.latin.oomblues",
             GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
         )
 
@@ -164,13 +164,13 @@ class GboardPackageRenamePatchContractTest {
         const val APP_DISPLAY_NAME_OPTION_KEY = "app_display_name"
         const val APP_DISPLAY_NAME_OPTION_TITLE = "App 名稱 / App name"
         const val APP_DISPLAY_NAME_OPTION_DESCRIPTION = ""
-        const val APP_DISPLAY_NAME_DEFAULT = "GboardWu"
+        const val APP_DISPLAY_NAME_DEFAULT = "Gboard+"
         val APP_DISPLAY_NAME_PRESETS = linkedMapOf(
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",
             "Gboard Mod" to "Gboard Mod",
-            "GboardWu" to "GboardWu",
+            "Gboard+" to "Gboard+",
         )
         const val BINDINGS_PROFILE_PATH =
             "patches/src/main/resources/gboard/gboard-version-bindings.json"
