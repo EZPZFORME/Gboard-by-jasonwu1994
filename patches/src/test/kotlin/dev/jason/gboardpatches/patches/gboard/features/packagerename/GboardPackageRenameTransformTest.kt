@@ -420,7 +420,7 @@ class GboardPackageRenameTransformTest {
     @Test
     fun `package identity uses the same prefixed sha256 as the runtime`() {
         assertEquals(
-            "sha256:f7be8452dc6a8d37e01288672407a2ec20b33d0b559b110d1d231d84c405f467",
+            "sha256:7911706099e97e8ab091c55540312365fa1e6f38ff49a31485cd6e6585a5e260",
             gboardPackageIdentity(FINAL_PACKAGE),
         )
         assertEquals(
@@ -975,7 +975,7 @@ class GboardPackageRenameTransformTest {
 
     private companion object {
         const val SOURCE_PACKAGE = "com.google.android.inputmethod.latin"
-        const val FINAL_PACKAGE = "dev.jason.com.google.android.inputmethod.latin"
+        const val FINAL_PACKAGE = "com.android.oomblues.inputmethod.latin"
         const val DOUBLE_PREFIX = "dev.jason.dev.jason.com.google.android.inputmethod.latin"
         const val SETTINGS_ACTIVITY_CLASS =
             "dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity"

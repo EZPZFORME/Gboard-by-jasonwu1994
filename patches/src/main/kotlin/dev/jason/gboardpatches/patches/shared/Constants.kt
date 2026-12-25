@@ -7,16 +7,16 @@ import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmis
 internal object Constants {
     const val GBOARD_PACKAGE_NAME = "com.google.android.inputmethod.latin"
     const val GBOARD_DEFAULT_PATCHED_PACKAGE_NAME = "com.android.oomblues.inputmethod.latin"
-    const val GBOARD_PATCH_AUTHOR = "jasonwu1994"
-    const val GBOARD_PATCH_AUTHOR_URL = "https://github.com/jasonwu1994"
-    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/jasonwu1994/Gboard-patches"
+    const val GBOARD_PATCH_AUTHOR = "Aziz Nugroho"
+    const val GBOARD_PATCH_AUTHOR_URL = "https://linktr.ee/fakeoomblues"
+    const val GBOARD_PATCH_REPOSITORY_URL = "https://linktr.ee/fakeoomblues"
     val GBOARD_PATCH_VERSION = PatchBuildInfo.VERSION
 
     val COMPATIBILITY_GBOARD = Compatibility(
         name = "Gboard",
         packageName = GboardTargetAdmission.packageName,
         apkFileType = GboardTargetAdmission.apkFileType,
-        appIconColor = 0x1A73E8,
+        appIconColor = 0x0338b3,
         signatures = GboardTargetAdmission.signatures,
         targets = GboardTargetAdmission.versionNames.map { versionName ->
             AppTarget(
