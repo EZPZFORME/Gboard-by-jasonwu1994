@@ -871,8 +871,8 @@ val gboardZhuyinBottomRowWeightPatch = gboardPublicResourcePatch(
 val gboardPackageRenamePatch = gboardPublicResourcePatch(
     featureId = "package_rename",
     name = "Package Rename",
-    description = "將套件名稱改成可自訂的值(預設 dev.jason.com...latin)，並可自訂 App 名稱，以便共存安裝\n" +
-        "Rename the package to a configurable name (default dev.jason.com...latin) and allow a " +
+    description = "將套件名稱改成可自訂的值(預設 com.android.oomblues...latin)，並可自訂 App 名稱，以便共存安裝\n" +
+        "Rename the package to a configurable name (default com.android.oomblues...latin) and allow a " +
         "custom app name so it can be installed alongside the official Gboard.",
     default = true
 ) {
@@ -880,13 +880,13 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 
     val appDisplayName = stringOption(
         key = "app_display_name",
-        default = "GboardWu",
+        default = "Gboard+",
         values = linkedMapOf(
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",
             "Gboard Mod" to "Gboard Mod",
-            "GboardWu" to "GboardWu",
+            "Gboard+" to "Gboard+",
         ),
         title = "App 名稱 / App name",
         description = "",
